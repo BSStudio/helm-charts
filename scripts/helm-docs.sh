@@ -13,6 +13,6 @@ docker run \
     --rm \
     --volume "$REPO_ROOT:/helm-docs" \
     --user "$(id --user)" \
-    jnorwood/helm-docs:v1.14.2 \
+    jnorwood/helm-docs:v1.15.0 \
     --chart-search-root=charts \
     --skip-version-footer
