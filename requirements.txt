@@ -1,2 +1,2 @@
-checkov==3.4.0
+checkov==3.4.11
 pre-commit==4.7.0
