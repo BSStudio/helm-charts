@@ -5,7 +5,7 @@ dependencies:
   - condition: postgres.enabled
     name: postgres
     repository: oci://registry-1.docker.io/cloudpirates
-    version: 0.21.2
+    version: 0.23.0
 description: Inventory and rental management system for Budavári Schönherz Stúdió.
 home: https://github.com/mboldi/Raktr
 # image: ghcr.io/mboldi/raktr/backend
