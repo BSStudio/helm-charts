@@ -1,15 +1,15 @@
 ---
 apiVersion: v2
-appVersion: 2.0.2
+appVersion: 2.0.3
 dependencies:
   - condition: postgres.enabled
     name: postgres
     repository: oci://registry-1.docker.io/cloudpirates
-    version: 0.21.2
+    version: 0.23.0
   - condition: redis.enabled
     name: redis
     repository: oci://registry-1.docker.io/cloudpirates
-    version: 0.37.13
+    version: 0.42.1
 description: Manage video shooting and live streaming requests at Budavári Schönherz Stúdió.
 home: https://github.com/BSStudio/request-manager
 # image: ghcr.io/bsstudio/request-manager
@@ -28,4 +28,4 @@ sources:
   - https://github.com/BSStudio/helm-charts/tree/main/charts/request-manager
   - https://github.com/BSStudio/request-manager
 type: application
-version: 0.5.1
+version: 0.5.2

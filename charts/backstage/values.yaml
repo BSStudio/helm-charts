@@ -21,7 +21,7 @@ imagePullSecrets: []
 replicaCount: 1
 
 # -- Grace period for shutdown. Next.js drains in-flight requests with no deadline of its own, and
-# syncs to Authentik, Google and the website run inside the request that triggered them.
+# outgoing mail and syncs to other systems run inside the request that triggered them.
 terminationGracePeriodSeconds: 60
 
 # -- Deployment update strategy. When empty, defaults to `Recreate` if persistence is enabled with a
@@ -275,6 +275,42 @@ config:
   # -- NetBIOS name of the AD domain, prefilled as `DOMAIN\<Authentik username>`. Empty, the file
   # carries no username.
   COMPUTER_RDP_AD_DOMAIN: ""
+  # -- SMTP relay for outgoing mail. With this or `SMTP_FROM` empty, letters record as `SKIPPED` and
+  # members cannot change their own email address.
+  SMTP_HOST: ""
+  # -- Port of the relay. 465 is TLS from the start, any other port negotiates STARTTLS.
+  SMTP_PORT: "587"
+  # -- Username on the relay. Empty, mail is sent without authenticating.
+  SMTP_USER: ""
+  # -- Sender of every letter, e.g. `Backstage <noreply@example.com>`
+  SMTP_FROM: ""
+  # -- Reply-To of every letter, and Bcc of the welcome letter
+  SMTP_CONTACT: ""
+  # -- Domain controller for the workstation accounts, e.g. `ldaps://dc.example.com:636`. Leave empty
+  # until existing members have accounts, see Upgrading. With this, `AD_BIND_DN`, `AD_USERS_OU`,
+  # `AD_UPN_SUFFIX` or `secrets.AD_BIND_PASSWORD` empty, the Active Directory jobs record as `SKIPPED`.
+  AD_LDAP_URL: ""
+  # -- Service account the app binds with, as a DN or a UPN
+  AD_BIND_DN: ""
+  # -- OU the member accounts live in, e.g. `OU=Members,DC=example,DC=com`
+  AD_USERS_OU: ""
+  # -- Right-hand side of each account's `userPrincipalName`
+  AD_UPN_SUFFIX: ""
+  # -- Certificate of the domain controller as base64-encoded PEM, trusted instead of the system store
+  AD_LDAP_CA_CERT: ""
+  # -- "false" skips verifying that certificate, exposing the bind password and every new account's
+  # initial password to anyone on the path. Wins over `AD_LDAP_CA_CERT`.
+  AD_LDAP_TLS_VERIFY: ""
+  # -- Cloudflare account the short links are published to. With this, `CLOUDFLARE_KV_NAMESPACE_ID` or
+  # `secrets.CLOUDFLARE_API_TOKEN` empty, links are saved but not published.
+  CLOUDFLARE_ACCOUNT_ID: ""
+  # -- Workers KV namespace the short link Worker reads
+  CLOUDFLARE_KV_NAMESPACE_ID: ""
+  # -- Analytics Engine dataset the Worker writes clicks to. Empty, the click column is dropped.
+  CLOUDFLARE_ANALYTICS_DATASET: ""
+  # -- Where the Worker answers, path included, e.g. `https://example.com/s`. Set it wherever links are
+  # published: without it, links that redirect to each other are not refused.
+  SHORT_LINK_BASE_URL: ""
   # -- Avatar storage backend, "local" or "s3". "local" needs `persistence`.
   AVATAR_STORAGE: local
   # -- Apply database migrations from the entrypoint before the server starts
@@ -308,6 +344,12 @@ secrets:
   # -- Google service account key for the group sync and the calendar read, as the downloaded JSON or
   # already base64-encoded. The account needs the MANAGER role on `config.GOOGLE_GROUP_EMAIL`.
   GOOGLE_SERVICE_ACCOUNT_KEY: ""
+  # -- Password of `config.SMTP_USER`
+  SMTP_PASSWORD: ""
+  # -- Password of `config.AD_BIND_DN`
+  AD_BIND_PASSWORD: ""
+  # -- Cloudflare API token with Workers KV Storage Edit, plus Account Analytics Read for the click counts
+  CLOUDFLARE_API_TOKEN: ""
   # DATABASE_URL: ""
   # S3 credentials. Omit to use the default AWS credential chain (IAM role, instance profile):
   # S3_ACCESS_KEY_ID: ""
