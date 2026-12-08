@@ -1,6 +1,6 @@
 # backstage
 
-![Version: 0.7.2](https://img.shields.io/badge/Version-0.7.2-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.4.0](https://img.shields.io/badge/AppVersion-1.4.0-informational?style=flat-square)
+![Version: 0.8.0](https://img.shields.io/badge/Version-0.8.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.4.0](https://img.shields.io/badge/AppVersion-1.4.0-informational?style=flat-square)
 
 Internal member portal for Budavári Schönherz Stúdió, and the source of truth for member data.
 
@@ -26,6 +26,29 @@ Kubernetes: `>=1.23.0-0`
 | oci://registry-1.docker.io/cloudpirates | postgres | 0.23.0 |
 
 ## Upgrading
+
+### 0.7.x to 0.8.0
+
+Application 1.4.0 adds outgoing mail, short links and workstation accounts in Active Directory. Their settings are optional, and empty is a working state for each — the feature is dropped rather than failed.
+
+```yaml
+config:
+  SMTP_HOST: smtp.example.com
+  SMTP_USER: backstage
+  SMTP_FROM: Backstage <noreply@example.com>
+  SMTP_CONTACT: info@example.com
+  CLOUDFLARE_ACCOUNT_ID: an-account-id
+  CLOUDFLARE_KV_NAMESPACE_ID: a-namespace-id
+  CLOUDFLARE_ANALYTICS_DATASET: short_link_clicks
+  SHORT_LINK_BASE_URL: https://example.com/s
+secrets:
+  SMTP_PASSWORD: a-password
+  CLOUDFLARE_API_TOKEN: a-token
+```
+
+Leave the `AD_*` settings empty until every existing member has an Active Directory account: once they are set, editing a member without one stops that member from changing their Authentik password. The [release notes](https://github.com/BSStudio/backstage/releases/tag/v1.4.0) describe the migration, and the order to set the rest up in.
+
+Five database migrations ship with the release, and they only add to the schema. Rolling back to 0.7.x needs no restore, but `/admin/sync-jobs` and the audit log fail wherever they reach an entry that application 1.3.0 does not know.
 
 ### 0.6.x to 0.7.0
 
@@ -118,7 +141,13 @@ Nothing fails loudly when this is missed. The old key still renders into the Con
 | autoscaling.minReplicas | int | `1` | Defines the minimum number of application instances (replicas) to maintain, even during low demand |
 | autoscaling.targetCPUUtilizationPercentage | int | `80` | Specifies the CPU utilization threshold at which autoscaling will be triggered to adjust the number of replicas |
 | cacheSizeLimit | string | `"512Mi"` | Size limit for the Next.js cache emptyDir, where `next/image` writes what it optimizes |
-| config | object | `{"APP_URL":"https://backstage.example.com","AUTHENTIK_CLIENT_ID":"","AUTHENTIK_GROUP_ADMIN":"","AUTHENTIK_GROUP_ALUMNI":"","AUTHENTIK_GROUP_API_CLIENTS":"backstage-api-clients","AUTHENTIK_GROUP_CANDIDATE":"","AUTHENTIK_GROUP_CANDIDATE_CANDIDATE":"","AUTHENTIK_GROUP_COMPUTER_AGENTS":"backstage-computer-agents","AUTHENTIK_GROUP_LEADERSHIP":"","AUTHENTIK_GROUP_LEADERSHIP_UUID":"","AUTHENTIK_GROUP_MEMBER":"","AUTHENTIK_ISSUER":"https://auth.example.com/application/o/backstage","AUTHENTIK_URL":"https://auth.example.com","AVATAR_STORAGE":"local","COMPUTER_RDP_AD_DOMAIN":"","COMPUTER_RDP_HOST_SUFFIX":"","COMPUTER_RDP_PORT":"3389","GOOGLE_ALUMNI_GROUP_EMAIL":"","GOOGLE_CALENDAR_ID":"","GOOGLE_GROUP_EMAIL":"","MIGRATION_TIMEOUT":"300","RUN_MIGRATIONS":"true","WEBSITE_WEBHOOK_URL":""}` | Non-secret environment variables rendered into a ConfigMap. Keys are the literal names from <https://github.com/BSStudio/backstage/blob/main/.env.example>; empty values are dropped. `NEXT_PUBLIC_*` settings are absent because `next build` freezes them into the image. |
+| config | object | `{"AD_BIND_DN":"","AD_LDAP_CA_CERT":"","AD_LDAP_TLS_VERIFY":"","AD_LDAP_URL":"","AD_UPN_SUFFIX":"","AD_USERS_OU":"","APP_URL":"https://backstage.example.com","AUTHENTIK_CLIENT_ID":"","AUTHENTIK_GROUP_ADMIN":"","AUTHENTIK_GROUP_ALUMNI":"","AUTHENTIK_GROUP_API_CLIENTS":"backstage-api-clients","AUTHENTIK_GROUP_CANDIDATE":"","AUTHENTIK_GROUP_CANDIDATE_CANDIDATE":"","AUTHENTIK_GROUP_COMPUTER_AGENTS":"backstage-computer-agents","AUTHENTIK_GROUP_LEADERSHIP":"","AUTHENTIK_GROUP_LEADERSHIP_UUID":"","AUTHENTIK_GROUP_MEMBER":"","AUTHENTIK_ISSUER":"https://auth.example.com/application/o/backstage","AUTHENTIK_URL":"https://auth.example.com","AVATAR_STORAGE":"local","CLOUDFLARE_ACCOUNT_ID":"","CLOUDFLARE_ANALYTICS_DATASET":"","CLOUDFLARE_KV_NAMESPACE_ID":"","COMPUTER_RDP_AD_DOMAIN":"","COMPUTER_RDP_HOST_SUFFIX":"","COMPUTER_RDP_PORT":"3389","GOOGLE_ALUMNI_GROUP_EMAIL":"","GOOGLE_CALENDAR_ID":"","GOOGLE_GROUP_EMAIL":"","MIGRATION_TIMEOUT":"300","RUN_MIGRATIONS":"true","SHORT_LINK_BASE_URL":"","SMTP_CONTACT":"","SMTP_FROM":"","SMTP_HOST":"","SMTP_PORT":"587","SMTP_USER":"","WEBSITE_WEBHOOK_URL":""}` | Non-secret environment variables rendered into a ConfigMap. Keys are the literal names from <https://github.com/BSStudio/backstage/blob/main/.env.example>; empty values are dropped. `NEXT_PUBLIC_*` settings are absent because `next build` freezes them into the image. |
+| config.AD_BIND_DN | string | `""` | Service account the app binds with, as a DN or a UPN |
+| config.AD_LDAP_CA_CERT | string | `""` | Certificate of the domain controller as base64-encoded PEM, trusted instead of the system store |
+| config.AD_LDAP_TLS_VERIFY | string | `""` | "false" skips verifying that certificate, exposing the bind password and every new account's initial password to anyone on the path. Wins over `AD_LDAP_CA_CERT`. |
+| config.AD_LDAP_URL | string | `""` | Domain controller for the workstation accounts, e.g. `ldaps://dc.example.com:636`. Leave empty until existing members have accounts, see Upgrading. With this, `AD_BIND_DN`, `AD_USERS_OU`, `AD_UPN_SUFFIX` or `secrets.AD_BIND_PASSWORD` empty, the Active Directory jobs record as `SKIPPED`. |
+| config.AD_UPN_SUFFIX | string | `""` | Right-hand side of each account's `userPrincipalName` |
+| config.AD_USERS_OU | string | `""` | OU the member accounts live in, e.g. `OU=Members,DC=example,DC=com` |
 | config.APP_URL | string | `"https://backstage.example.com"` | Publicly accessible URL. The OIDC callback and the avatar URLs handed to Authentik are built from it, so it has to match the ingress host and the redirect URI registered in Authentik. |
 | config.AUTHENTIK_CLIENT_ID | string | `""` | OIDC client ID, also the audience the machine-to-machine API checks tokens against |
 | config.AUTHENTIK_GROUP_ADMIN | string | `""` | Authentik group name that grants the ADMIN role |
@@ -133,6 +162,9 @@ Nothing fails loudly when this is missed. The old key still renders into the Con
 | config.AUTHENTIK_ISSUER | string | `"https://auth.example.com/application/o/backstage"` | OIDC issuer, the Authentik application's provider URL. Blanking it takes down every auth route, not just login. |
 | config.AUTHENTIK_URL | string | `"https://auth.example.com"` | Base URL of the Authentik instance, for its REST API |
 | config.AVATAR_STORAGE | string | `"local"` | Avatar storage backend, "local" or "s3". "local" needs `persistence`. |
+| config.CLOUDFLARE_ACCOUNT_ID | string | `""` | Cloudflare account the short links are published to. With this, `CLOUDFLARE_KV_NAMESPACE_ID` or `secrets.CLOUDFLARE_API_TOKEN` empty, links are saved but not published. |
+| config.CLOUDFLARE_ANALYTICS_DATASET | string | `""` | Analytics Engine dataset the Worker writes clicks to. Empty, the click column is dropped. |
+| config.CLOUDFLARE_KV_NAMESPACE_ID | string | `""` | Workers KV namespace the short link Worker reads |
 | config.COMPUTER_RDP_AD_DOMAIN | string | `""` | NetBIOS name of the AD domain, prefilled as `DOMAIN\<Authentik username>`. Empty, the file carries no username. |
 | config.COMPUTER_RDP_HOST_SUFFIX | string | `""` | Domain the workstation ID is joined onto for the `.rdp` download, reaching `nle4` at `nle4.example.com`. Empty, the download button is dropped from `/computers`. |
 | config.COMPUTER_RDP_PORT | string | `"3389"` | Port written into the `.rdp` file |
@@ -141,6 +173,12 @@ Nothing fails loudly when this is missed. The old key still renders into the Con
 | config.GOOGLE_GROUP_EMAIL | string | `""` | Main mailing list the member addresses are synced to. Unset, every Google job lands as `SKIPPED` and the reconciliation page reports nothing configured. |
 | config.MIGRATION_TIMEOUT | string | `"300"` | Seconds the entrypoint waits for migrations before failing the container |
 | config.RUN_MIGRATIONS | string | `"true"` | Apply database migrations from the entrypoint before the server starts |
+| config.SHORT_LINK_BASE_URL | string | `""` | Where the Worker answers, path included, e.g. `https://example.com/s`. Set it wherever links are published: without it, links that redirect to each other are not refused. |
+| config.SMTP_CONTACT | string | `""` | Reply-To of every letter, and Bcc of the welcome letter |
+| config.SMTP_FROM | string | `""` | Sender of every letter, e.g. `Backstage <noreply@example.com>` |
+| config.SMTP_HOST | string | `""` | SMTP relay for outgoing mail. With this or `SMTP_FROM` empty, letters record as `SKIPPED` and members cannot change their own email address. |
+| config.SMTP_PORT | string | `"587"` | Port of the relay. 465 is TLS from the start, any other port negotiates STARTTLS. |
+| config.SMTP_USER | string | `""` | Username on the relay. Empty, mail is sent without authenticating. |
 | config.WEBSITE_WEBHOOK_URL | string | `""` | Member webhook of the website. Empty, or without `secrets.WEBSITE_WEBHOOK_TOKEN`, its jobs record as `SKIPPED`. |
 | existingSecret | string | `""` | Read the sensitive environment variables from an existing Secret instead of `secrets`. Its keys must be the environment variable names, and GOOGLE_SERVICE_ACCOUNT_KEY its base64 form: nothing encodes it on this path. DATABASE_URL below stays chart-managed. |
 | extraEnv | list | `[]` | Additional environment variables, appended to the container verbatim. Prefer `config` and `secrets`; entries here take precedence over both. |
@@ -189,11 +227,14 @@ Nothing fails loudly when this is missed. The old key still renders into the Con
 | resources.limits.memory | string | `"1Gi"` | The maximum amount of memory the container can use |
 | resources.requests.cpu | string | `"250m"` | Specifies the minimum amount of CPU that will be allocated to the container |
 | resources.requests.memory | string | `"1Gi"` | Specifies the minimum amount of memory that will be allocated to the container |
-| secrets | object | `{"AUTHENTIK_API_TOKEN":"","AUTHENTIK_CLIENT_SECRET":"","BETTER_AUTH_SECRET":"","GOOGLE_SERVICE_ACCOUNT_KEY":"","WEBSITE_WEBHOOK_TOKEN":""}` | Sensitive environment variables rendered into a Secret. Keys are the literal names from <https://github.com/BSStudio/backstage/blob/main/.env.example>. DATABASE_URL defaults to the bundled sub-chart; set it to point at an external database. |
+| secrets | object | `{"AD_BIND_PASSWORD":"","AUTHENTIK_API_TOKEN":"","AUTHENTIK_CLIENT_SECRET":"","BETTER_AUTH_SECRET":"","CLOUDFLARE_API_TOKEN":"","GOOGLE_SERVICE_ACCOUNT_KEY":"","SMTP_PASSWORD":"","WEBSITE_WEBHOOK_TOKEN":""}` | Sensitive environment variables rendered into a Secret. Keys are the literal names from <https://github.com/BSStudio/backstage/blob/main/.env.example>. DATABASE_URL defaults to the bundled sub-chart; set it to point at an external database. |
+| secrets.AD_BIND_PASSWORD | string | `""` | Password of `config.AD_BIND_DN` |
 | secrets.AUTHENTIK_API_TOKEN | string | `""` | Authentik REST API token, used for the user and group syncs |
 | secrets.AUTHENTIK_CLIENT_SECRET | string | `""` | OIDC client secret of the Authentik application |
 | secrets.BETTER_AUTH_SECRET | string | `""` | Signing key for session cookies; the app will not start without it. `openssl rand -base64 32` |
+| secrets.CLOUDFLARE_API_TOKEN | string | `""` | Cloudflare API token with Workers KV Storage Edit, plus Account Analytics Read for the click counts |
 | secrets.GOOGLE_SERVICE_ACCOUNT_KEY | string | `""` | Google service account key for the group sync and the calendar read, as the downloaded JSON or already base64-encoded. The account needs the MANAGER role on `config.GOOGLE_GROUP_EMAIL`. |
+| secrets.SMTP_PASSWORD | string | `""` | Password of `config.SMTP_USER` |
 | secrets.WEBSITE_WEBHOOK_TOKEN | string | `""` | Bearer token for `config.WEBSITE_WEBHOOK_URL`. Issued on the website's side. |
 | securityContext | object | `{}` | Run containers as a specific securityContext, merged over chart defaults (runAsUser 65532, the UID the image chowns its files to; readOnlyRootFilesystem; capabilities drop ALL) |
 | service.port | int | `3000` | Port number for web traffic (passed to the container as `PORT`) |
@@ -204,5 +245,5 @@ Nothing fails loudly when this is missed. The old key still renders into the Con
 | serviceAccount.name | string | `""` | The name of the service account to use. If not set and create is true, a name is generated using the fullname template. |
 | startupProbe | object | `{"failureThreshold":40,"httpGet":{"path":"/api/health","port":"http"},"initialDelaySeconds":10,"periodSeconds":10}` | Startup probe for the container. Its window must outlast `config.MIGRATION_TIMEOUT`: the entrypoint migrates before the server listens. |
 | strategy | object | `{}` | Deployment update strategy. When empty, defaults to `Recreate` if persistence is enabled with a non-`ReadWriteMany` access mode (avoids a RWO volume deadlock on upgrade), otherwise Kubernetes' default RollingUpdate is used. |
-| terminationGracePeriodSeconds | int | `60` | Grace period for shutdown. Next.js drains in-flight requests with no deadline of its own, and syncs to Authentik, Google and the website run inside the request that triggered them. |
+| terminationGracePeriodSeconds | int | `60` | Grace period for shutdown. Next.js drains in-flight requests with no deadline of its own, and outgoing mail and syncs to other systems run inside the request that triggered them. |
 | tolerations | list | `[]` | Tolerations for the deployment |

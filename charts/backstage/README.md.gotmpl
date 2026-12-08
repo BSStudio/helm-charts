@@ -14,6 +14,29 @@
 
 ## Upgrading
 
+### 0.7.x to 0.8.0
+
+Application 1.4.0 adds outgoing mail, short links and workstation accounts in Active Directory. Their settings are optional, and empty is a working state for each — the feature is dropped rather than failed.
+
+```yaml
+config:
+  SMTP_HOST: smtp.example.com
+  SMTP_USER: backstage
+  SMTP_FROM: Backstage <noreply@example.com>
+  SMTP_CONTACT: info@example.com
+  CLOUDFLARE_ACCOUNT_ID: an-account-id
+  CLOUDFLARE_KV_NAMESPACE_ID: a-namespace-id
+  CLOUDFLARE_ANALYTICS_DATASET: short_link_clicks
+  SHORT_LINK_BASE_URL: https://example.com/s
+secrets:
+  SMTP_PASSWORD: a-password
+  CLOUDFLARE_API_TOKEN: a-token
+```
+
+Leave the `AD_*` settings empty until every existing member has an Active Directory account: once they are set, editing a member without one stops that member from changing their Authentik password. The [release notes](https://github.com/BSStudio/backstage/releases/tag/v1.4.0) describe the migration, and the order to set the rest up in.
+
+Five database migrations ship with the release, and they only add to the schema. Rolling back to 0.7.x needs no restore, but `/admin/sync-jobs` and the audit log fail wherever they reach an entry that application 1.3.0 does not know.
+
 ### 0.6.x to 0.7.0
 
 Application 1.3.0 removes the Drupal sync, and with it `config.DRUPAL_URL`, `secrets.DRUPAL_ADMIN_USERNAME` and `secrets.DRUPAL_ADMIN_PASSWORD`. Delete them from the release's values, or from `existingSecret`: left in place they still render, and the Drupal admin password stays in the Secret.
