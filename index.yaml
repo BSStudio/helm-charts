@@ -2,6 +2,36 @@ apiVersion: v1
 entries:
   backstage:
   - apiVersion: v2
+    appVersion: 1.4.0
+    created: "2026-12-08T00:56:58.056320546Z"
+    dependencies:
+    - condition: postgres.enabled
+      name: postgres
+      repository: oci://registry-1.docker.io/cloudpirates
+      version: 0.23.0
+    description: Internal member portal for Budavári Schönherz Stúdió, and the source
+      of truth for member data.
+    digest: 7666bbf791a1587a3b9335c4db5a6e180c3522e36358dc26cccfc7724b22ca14
+    home: https://github.com/BSStudio/backstage
+    keywords:
+    - backstage
+    - member-management
+    - authentik
+    - studio
+    - bss
+    kubeVersion: '>=1.23.0-0'
+    maintainers:
+    - name: Budavári Schönherz Stúdió
+      url: https://github.com/BSStudio/helm-charts
+    name: backstage
+    sources:
+    - https://github.com/BSStudio/helm-charts/tree/main/charts/backstage
+    - https://github.com/BSStudio/backstage
+    type: application
+    urls:
+    - https://github.com/BSStudio/helm-charts/releases/download/backstage-0.8.0/backstage-0.8.0.tgz
+    version: 0.8.0
+  - apiVersion: v2
     appVersion: 1.3.0
     created: "2026-11-12T01:47:09.764031535Z"
     dependencies:
@@ -333,6 +363,38 @@ entries:
     version: 0.1.0
   mattermost:
   - apiVersion: v2
+    appVersion: 12.1.1
+    created: "2026-12-08T00:56:58.269953943Z"
+    dependencies:
+    - condition: postgres.enabled
+      name: postgres
+      repository: oci://registry-1.docker.io/cloudpirates
+      version: 0.23.0
+    description: Mattermost Team Edition with OIDC single sign-on and the user limit
+      lifted.
+    digest: 7faf27d83d6cb46bc7a1a490611c06b4d9eec12a1112d5b294b5350a4f636238
+    home: https://mattermost.com
+    icon: https://mattermost.com/wp-content/uploads/2022/02/icon.png
+    keywords:
+    - mattermost
+    - communication
+    - team collaboration
+    - oidc
+    kubeVersion: '>=1.21.0-0'
+    maintainers:
+    - name: Budavári Schönherz Stúdió
+      url: https://github.com/BSStudio/helm-charts
+    name: mattermost
+    sources:
+    - https://github.com/BSStudio/helm-charts/tree/main/charts/mattermost
+    - https://github.com/BSStudio/mattermost-image
+    - https://github.com/BSStudio/mattermost-oidc
+    - https://github.com/mattermost/mattermost
+    type: application
+    urls:
+    - https://github.com/BSStudio/helm-charts/releases/download/mattermost-1.1.5/mattermost-1.1.5.tgz
+    version: 1.1.5
+  - apiVersion: v2
     appVersion: 12.0.1
     created: "2026-11-01T20:19:19.601679944Z"
     dependencies:
@@ -557,6 +619,43 @@ entries:
     - https://github.com/BSStudio/helm-charts/releases/download/mattermost-1.0.0/mattermost-1.0.0.tgz
     version: 1.0.0
   outline:
+  - apiVersion: v2
+    appVersion: 1.13.0
+    created: "2026-12-08T00:56:58.56347937Z"
+    dependencies:
+    - condition: minio.enabled
+      name: minio
+      repository: oci://registry-1.docker.io/cloudpirates
+      version: 0.14.0
+    - condition: postgres.enabled
+      name: postgres
+      repository: oci://registry-1.docker.io/cloudpirates
+      version: 0.23.0
+    - condition: redis.enabled
+      name: redis
+      repository: oci://registry-1.docker.io/cloudpirates
+      version: 0.42.1
+    description: Outline is a fast, collaborative, knowledge base for your team built
+      using React and Node.js.
+    digest: 63ca2cb0b93963e1ca17c5d597f88a94d2418322a2c180e209daa4a86cb63aa8
+    home: https://www.getoutline.com
+    icon: https://www.getoutline.com/images/logo.svg
+    keywords:
+    - outline
+    - wiki
+    - docs
+    kubeVersion: '>=1.23.0-0'
+    maintainers:
+    - name: Budavári Schönherz Stúdió
+      url: https://github.com/BSStudio/helm-charts
+    name: outline
+    sources:
+    - https://github.com/BSStudio/helm-charts/tree/main/charts/outline
+    - https://github.com/outline/outline
+    type: application
+    urls:
+    - https://github.com/BSStudio/helm-charts/releases/download/outline-2.1.5/outline-2.1.5.tgz
+    version: 2.1.5
   - apiVersion: v2
     appVersion: 1.12.0
     created: "2026-11-12T01:47:09.910502146Z"
@@ -1758,6 +1857,35 @@ entries:
     version: 1.0.0
   raktr:
   - apiVersion: v2
+    appVersion: 1.4.3
+    created: "2026-12-08T00:56:58.821222925Z"
+    dependencies:
+    - condition: postgres.enabled
+      name: postgres
+      repository: oci://registry-1.docker.io/cloudpirates
+      version: 0.23.0
+    description: Inventory and rental management system for Budavári Schönherz Stúdió.
+    digest: d207282cf5df6d0069d5493eba3bae2ddb6897e7e2a9f129ab4e54409312c042
+    home: https://github.com/mboldi/Raktr
+    keywords:
+    - raktr
+    - inventory
+    - rental
+    - studio
+    - bss
+    kubeVersion: '>=1.23.0-0'
+    maintainers:
+    - name: Budavári Schönherz Stúdió
+      url: https://github.com/BSStudio/helm-charts
+    name: raktr
+    sources:
+    - https://github.com/BSStudio/helm-charts/tree/main/charts/raktr
+    - https://github.com/mboldi/Raktr
+    type: application
+    urls:
+    - https://github.com/BSStudio/helm-charts/releases/download/raktr-0.2.5/raktr-0.2.5.tgz
+    version: 0.2.5
+  - apiVersion: v2
     appVersion: 1.4.1
     created: "2026-11-20T01:51:07.458074944Z"
     dependencies:
@@ -1932,6 +2060,40 @@ entries:
     - https://github.com/BSStudio/helm-charts/releases/download/raktr-0.1.0/raktr-0.1.0.tgz
     version: 0.1.0
   request-manager:
+  - apiVersion: v2
+    appVersion: 2.0.3
+    created: "2026-12-08T00:56:59.216464098Z"
+    dependencies:
+    - condition: postgres.enabled
+      name: postgres
+      repository: oci://registry-1.docker.io/cloudpirates
+      version: 0.23.0
+    - condition: redis.enabled
+      name: redis
+      repository: oci://registry-1.docker.io/cloudpirates
+      version: 0.42.1
+    description: Manage video shooting and live streaming requests at Budavári Schönherz
+      Stúdió.
+    digest: c9bbc30fe53bbc85603c0d92112d26afa05ca94912f66bfa3132ffa4ad973f74
+    home: https://github.com/BSStudio/request-manager
+    keywords:
+    - request-manager
+    - video-requests
+    - video-production
+    - studio
+    - bss
+    kubeVersion: '>=1.23.0-0'
+    maintainers:
+    - name: Budavári Schönherz Stúdió
+      url: https://github.com/BSStudio/helm-charts
+    name: request-manager
+    sources:
+    - https://github.com/BSStudio/helm-charts/tree/main/charts/request-manager
+    - https://github.com/BSStudio/request-manager
+    type: application
+    urls:
+    - https://github.com/BSStudio/helm-charts/releases/download/request-manager-0.5.2/request-manager-0.5.2.tgz
+    version: 0.5.2
   - apiVersion: v2
     appVersion: 2.0.2
     created: "2026-11-01T20:19:20.044742244Z"
@@ -2241,6 +2403,35 @@ entries:
   website:
   - apiVersion: v2
     appVersion: 1.0.0
+    created: "2026-12-08T00:56:59.516692583Z"
+    dependencies:
+    - condition: postgres.enabled
+      name: postgres
+      repository: oci://registry-1.docker.io/cloudpirates
+      version: 0.23.0
+    description: Public website and video archive of Budavári Schönherz Stúdió.
+    digest: 759392700f2cc81daea6e8509697a035ea3b4965721c3110a898b493fc146cd4
+    home: https://github.com/kir-dev/bss-stack
+    keywords:
+    - website
+    - video-archive
+    - authentik
+    - studio
+    - bss
+    kubeVersion: '>=1.23.0-0'
+    maintainers:
+    - name: Budavári Schönherz Stúdió
+      url: https://github.com/BSStudio/helm-charts
+    name: website
+    sources:
+    - https://github.com/BSStudio/helm-charts/tree/main/charts/website
+    - https://github.com/kir-dev/bss-stack
+    type: application
+    urls:
+    - https://github.com/BSStudio/helm-charts/releases/download/website-0.1.2/website-0.1.2.tgz
+    version: 0.1.2
+  - apiVersion: v2
+    appVersion: 1.0.0
     created: "2026-11-01T20:19:20.175857694Z"
     dependencies:
     - condition: postgres.enabled
@@ -2297,4 +2488,4 @@ entries:
     urls:
     - https://github.com/BSStudio/helm-charts/releases/download/website-0.1.0/website-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-20T01:51:07.458228142Z"
+generated: "2026-12-08T00:56:59.516934467Z"
