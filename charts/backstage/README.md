@@ -1,6 +1,6 @@
 # backstage
 
-![Version: 0.8.0](https://img.shields.io/badge/Version-0.8.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.4.0](https://img.shields.io/badge/AppVersion-1.4.0-informational?style=flat-square)
+![Version: 0.9.0](https://img.shields.io/badge/Version-0.9.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.5.0](https://img.shields.io/badge/AppVersion-1.5.0-informational?style=flat-square)
 
 Internal member portal for Budavári Schönherz Stúdió, and the source of truth for member data.
 
@@ -26,6 +26,14 @@ Kubernetes: `>=1.23.0-0`
 | oci://registry-1.docker.io/cloudpirates | postgres | 0.23.0 |
 
 ## Upgrading
+
+### 0.8.x to 0.9.0
+
+Application 1.5.0 issues the workstation agents' tokens itself and no longer reads `config.AUTHENTIK_GROUP_COMPUTER_AGENTS`. Delete it from the release's values: left in place it still renders, but nothing reads it.
+
+Every agent installed before 1.5.0 stops reporting as soon as the upgrade is deployed, until it is reinstalled from the portal. The [release notes](https://github.com/BSStudio/backstage/releases/tag/v1.5.0) describe the rollout.
+
+The release's migration drops `Computer.agentSub`, which application 1.4.0 still reads. Rolling back to 0.8.x afterwards needs the database restored from a backup taken before the upgrade.
 
 ### 0.7.x to 0.8.0
 
@@ -141,7 +149,7 @@ Nothing fails loudly when this is missed. The old key still renders into the Con
 | autoscaling.minReplicas | int | `1` | Defines the minimum number of application instances (replicas) to maintain, even during low demand |
 | autoscaling.targetCPUUtilizationPercentage | int | `80` | Specifies the CPU utilization threshold at which autoscaling will be triggered to adjust the number of replicas |
 | cacheSizeLimit | string | `"512Mi"` | Size limit for the Next.js cache emptyDir, where `next/image` writes what it optimizes |
-| config | object | `{"AD_BIND_DN":"","AD_LDAP_CA_CERT":"","AD_LDAP_TLS_VERIFY":"","AD_LDAP_URL":"","AD_UPN_SUFFIX":"","AD_USERS_OU":"","APP_URL":"https://backstage.example.com","AUTHENTIK_CLIENT_ID":"","AUTHENTIK_GROUP_ADMIN":"","AUTHENTIK_GROUP_ALUMNI":"","AUTHENTIK_GROUP_API_CLIENTS":"backstage-api-clients","AUTHENTIK_GROUP_CANDIDATE":"","AUTHENTIK_GROUP_CANDIDATE_CANDIDATE":"","AUTHENTIK_GROUP_COMPUTER_AGENTS":"backstage-computer-agents","AUTHENTIK_GROUP_LEADERSHIP":"","AUTHENTIK_GROUP_LEADERSHIP_UUID":"","AUTHENTIK_GROUP_MEMBER":"","AUTHENTIK_ISSUER":"https://auth.example.com/application/o/backstage","AUTHENTIK_URL":"https://auth.example.com","AVATAR_STORAGE":"local","CLOUDFLARE_ACCOUNT_ID":"","CLOUDFLARE_ANALYTICS_DATASET":"","CLOUDFLARE_KV_NAMESPACE_ID":"","COMPUTER_RDP_AD_DOMAIN":"","COMPUTER_RDP_HOST_SUFFIX":"","COMPUTER_RDP_PORT":"3389","GOOGLE_ALUMNI_GROUP_EMAIL":"","GOOGLE_CALENDAR_ID":"","GOOGLE_GROUP_EMAIL":"","MIGRATION_TIMEOUT":"300","RUN_MIGRATIONS":"true","SHORT_LINK_BASE_URL":"","SMTP_CONTACT":"","SMTP_FROM":"","SMTP_HOST":"","SMTP_PORT":"587","SMTP_USER":"","WEBSITE_WEBHOOK_URL":""}` | Non-secret environment variables rendered into a ConfigMap. Keys are the literal names from <https://github.com/BSStudio/backstage/blob/main/.env.example>; empty values are dropped. `NEXT_PUBLIC_*` settings are absent because `next build` freezes them into the image. |
+| config | object | `{"AD_BIND_DN":"","AD_LDAP_CA_CERT":"","AD_LDAP_TLS_VERIFY":"","AD_LDAP_URL":"","AD_UPN_SUFFIX":"","AD_USERS_OU":"","APP_URL":"https://backstage.example.com","AUTHENTIK_CLIENT_ID":"","AUTHENTIK_GROUP_ADMIN":"","AUTHENTIK_GROUP_ALUMNI":"","AUTHENTIK_GROUP_API_CLIENTS":"backstage-api-clients","AUTHENTIK_GROUP_CANDIDATE":"","AUTHENTIK_GROUP_CANDIDATE_CANDIDATE":"","AUTHENTIK_GROUP_LEADERSHIP":"","AUTHENTIK_GROUP_LEADERSHIP_UUID":"","AUTHENTIK_GROUP_MEMBER":"","AUTHENTIK_ISSUER":"https://auth.example.com/application/o/backstage","AUTHENTIK_URL":"https://auth.example.com","AVATAR_STORAGE":"local","CLOUDFLARE_ACCOUNT_ID":"","CLOUDFLARE_ANALYTICS_DATASET":"","CLOUDFLARE_KV_NAMESPACE_ID":"","COMPUTER_RDP_AD_DOMAIN":"","COMPUTER_RDP_HOST_SUFFIX":"","COMPUTER_RDP_PORT":"3389","GOOGLE_ALUMNI_GROUP_EMAIL":"","GOOGLE_CALENDAR_ID":"","GOOGLE_GROUP_EMAIL":"","MIGRATION_TIMEOUT":"300","RUN_MIGRATIONS":"true","SHORT_LINK_BASE_URL":"","SMTP_CONTACT":"","SMTP_FROM":"","SMTP_HOST":"","SMTP_PORT":"587","SMTP_USER":"","WEBSITE_WEBHOOK_URL":""}` | Non-secret environment variables rendered into a ConfigMap. Keys are the literal names from <https://github.com/BSStudio/backstage/blob/main/.env.example>; empty values are dropped. `NEXT_PUBLIC_*` settings are absent because `next build` freezes them into the image. |
 | config.AD_BIND_DN | string | `""` | Service account the app binds with, as a DN or a UPN |
 | config.AD_LDAP_CA_CERT | string | `""` | Certificate of the domain controller as base64-encoded PEM, trusted instead of the system store |
 | config.AD_LDAP_TLS_VERIFY | string | `""` | "false" skips verifying that certificate, exposing the bind password and every new account's initial password to anyone on the path. Wins over `AD_LDAP_CA_CERT`. |
@@ -155,7 +163,6 @@ Nothing fails loudly when this is missed. The old key still renders into the Con
 | config.AUTHENTIK_GROUP_API_CLIENTS | string | `"backstage-api-clients"` | Authentik group name a machine-to-machine API client must be in |
 | config.AUTHENTIK_GROUP_CANDIDATE | string | `""` | UUID of the Authentik group for candidates ("stúdiós-jelölt") |
 | config.AUTHENTIK_GROUP_CANDIDATE_CANDIDATE | string | `""` | UUID of the Authentik group for candidate candidates ("stúdiós-jelölt jelölt") |
-| config.AUTHENTIK_GROUP_COMPUTER_AGENTS | string | `"backstage-computer-agents"` | Authentik group name a workstation agent must be in |
 | config.AUTHENTIK_GROUP_LEADERSHIP | string | `""` | Authentik group name that grants the LEADERSHIP role |
 | config.AUTHENTIK_GROUP_LEADERSHIP_UUID | string | `""` | UUID of the common Leadership group in Authentik |
 | config.AUTHENTIK_GROUP_MEMBER | string | `""` | UUID of the Authentik group for members ("stúdiós") |

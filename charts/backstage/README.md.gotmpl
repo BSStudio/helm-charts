@@ -14,6 +14,14 @@
 
 ## Upgrading
 
+### 0.8.x to 0.9.0
+
+Application 1.5.0 issues the workstation agents' tokens itself and no longer reads `config.AUTHENTIK_GROUP_COMPUTER_AGENTS`. Delete it from the release's values: left in place it still renders, but nothing reads it.
+
+Every agent installed before 1.5.0 stops reporting as soon as the upgrade is deployed, until it is reinstalled from the portal. The [release notes](https://github.com/BSStudio/backstage/releases/tag/v1.5.0) describe the rollout.
+
+The release's migration drops `Computer.agentSub`, which application 1.4.0 still reads. Rolling back to 0.8.x afterwards needs the database restored from a backup taken before the upgrade.
+
 ### 0.7.x to 0.8.0
 
 Application 1.4.0 adds outgoing mail, short links and workstation accounts in Active Directory. Their settings are optional, and empty is a working state for each — the feature is dropped rather than failed.
