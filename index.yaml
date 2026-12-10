@@ -2,6 +2,36 @@ apiVersion: v1
 entries:
   backstage:
   - apiVersion: v2
+    appVersion: 1.5.0
+    created: "2026-12-10T00:01:54.466379002Z"
+    dependencies:
+    - condition: postgres.enabled
+      name: postgres
+      repository: oci://registry-1.docker.io/cloudpirates
+      version: 0.23.0
+    description: Internal member portal for Budavári Schönherz Stúdió, and the source
+      of truth for member data.
+    digest: e4ab96dc329e790ab5b1f784927a4d200cc1de82ad6d9dae94b3df4ec4418352
+    home: https://github.com/BSStudio/backstage
+    keywords:
+    - backstage
+    - member-management
+    - authentik
+    - studio
+    - bss
+    kubeVersion: '>=1.23.0-0'
+    maintainers:
+    - name: Budavári Schönherz Stúdió
+      url: https://github.com/BSStudio/helm-charts
+    name: backstage
+    sources:
+    - https://github.com/BSStudio/helm-charts/tree/main/charts/backstage
+    - https://github.com/BSStudio/backstage
+    type: application
+    urls:
+    - https://github.com/BSStudio/helm-charts/releases/download/backstage-0.9.0/backstage-0.9.0.tgz
+    version: 0.9.0
+  - apiVersion: v2
     appVersion: 1.4.0
     created: "2026-12-08T00:56:58.056320546Z"
     dependencies:
@@ -2488,4 +2518,4 @@ entries:
     urls:
     - https://github.com/BSStudio/helm-charts/releases/download/website-0.1.0/website-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-08T00:56:59.516934467Z"
+generated: "2026-12-10T00:01:54.466523381Z"
