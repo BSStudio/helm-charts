@@ -273,6 +273,9 @@ config:
   # -- NetBIOS name of the AD domain, prefilled as `DOMAIN\<Authentik username>`. Empty, the file
   # carries no username.
   COMPUTER_RDP_AD_DOMAIN: ""
+  # -- Subnets whose IP addresses the cards on `/computers` show, most important first, e.g.
+  # `192.168.1.0/24,203.0.113.0/24`. Empty or malformed, they show every reported one.
+  COMPUTER_SUBNETS: ""
   # -- SMTP relay for outgoing mail. With this or `SMTP_FROM` empty, letters record as `SKIPPED` and
   # members cannot change their own email address.
   SMTP_HOST: ""
