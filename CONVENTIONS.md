@@ -118,7 +118,7 @@ The last one matters more than it looks: `ct` always generates a release name co
 
 ## Documentation
 
-`README.md` is generated — run `./scripts/helm-docs.sh`, never edit it. Document values with `# --` comments; they become the README table. Add a `README.md.gotmpl` only when the chart needs prose the generator does not produce, such as an Upgrading section for a breaking release.
+`README.md` is generated — run `pre-commit run helm-docs-built --all-files`, never edit it. Document values with `# --` comments; they become the README table. Add a `README.md.gotmpl` only when the chart needs prose the generator does not produce, such as an Upgrading section for a breaking release.
 
 Keep comments to one line where possible. State the non-obvious fact and stop; do not spell out the consequences that follow from it. Keep the "why" only where the fact alone does not warn the reader — `minAvailable: 1` blocking node drains at a single replica, or a health endpoint that queries the database.
 
