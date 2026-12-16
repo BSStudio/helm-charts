@@ -308,6 +308,7 @@ config:
   # DEFAULT_FROM_EMAIL: noreply@example.com
   # DEFAULT_REPLY_EMAIL: info@example.com
   # WEEKLY_TASK_EMAIL: list@example.com
+  # WEBSITE_URL: https://website.example.com
   # WEB_PUSH_CONTACT: mailto:it@example.com
   # WEB_PUSH_VAPID_PUBLIC_KEY: ""
 
