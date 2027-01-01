@@ -8,7 +8,7 @@ Public website and video archive of Budavári Schönherz Stúdió.
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | Budavári Schönherz Stúdió |  | <https://github.com/BSStudio/helm-charts> |
 

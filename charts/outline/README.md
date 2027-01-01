@@ -8,7 +8,7 @@ Outline is a fast, collaborative, knowledge base for your team built using React
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | Budavári Schönherz Stúdió |  | <https://github.com/BSStudio/helm-charts> |
 

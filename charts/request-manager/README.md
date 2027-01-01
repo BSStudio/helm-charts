@@ -8,7 +8,7 @@ Manage video shooting and live streaming requests at Budavári Schönherz Stúdi
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | Budavári Schönherz Stúdió |  | <https://github.com/BSStudio/helm-charts> |
 

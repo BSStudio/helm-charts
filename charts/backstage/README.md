@@ -8,7 +8,7 @@ Internal member portal for Budavári Schönherz Stúdió, and the source of trut
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | Budavári Schönherz Stúdió |  | <https://github.com/BSStudio/helm-charts> |
 

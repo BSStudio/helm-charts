@@ -8,7 +8,7 @@ Inventory and rental management system for Budavári Schönherz Stúdió.
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | Budavári Schönherz Stúdió |  | <https://github.com/BSStudio/helm-charts> |
 

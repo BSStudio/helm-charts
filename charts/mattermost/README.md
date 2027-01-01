@@ -8,7 +8,7 @@ Mattermost Team Edition with OIDC single sign-on and the user limit lifted.
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | Budavári Schönherz Stúdió |  | <https://github.com/BSStudio/helm-charts> |
 
