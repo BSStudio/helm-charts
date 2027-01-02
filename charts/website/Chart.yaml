@@ -1,11 +1,11 @@
 ---
 apiVersion: v2
-appVersion: 1.0.0
+appVersion: 1.1.0
 dependencies:
   - condition: postgres.enabled
     name: postgres
     repository: oci://registry-1.docker.io/cloudpirates
-    version: 0.23.0
+    version: 0.24.3
 description: Public website and video archive of Budavári Schönherz Stúdió.
 home: https://github.com/kir-dev/bss-stack
 # image: ghcr.io/kir-dev/bss-stack
@@ -24,4 +24,4 @@ sources:
   - https://github.com/BSStudio/helm-charts/tree/main/charts/website
   - https://github.com/kir-dev/bss-stack
 type: application
-version: 0.1.2
+version: 0.1.3

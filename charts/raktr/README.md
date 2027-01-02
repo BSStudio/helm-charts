@@ -1,6 +1,6 @@
 # raktr
 
-![Version: 0.2.5](https://img.shields.io/badge/Version-0.2.5-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.4.3](https://img.shields.io/badge/AppVersion-1.4.3-informational?style=flat-square)
+![Version: 0.2.6](https://img.shields.io/badge/Version-0.2.6-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.4.4](https://img.shields.io/badge/AppVersion-1.4.4-informational?style=flat-square)
 
 Inventory and rental management system for Budavári Schönherz Stúdió.
 
@@ -8,7 +8,7 @@ Inventory and rental management system for Budavári Schönherz Stúdió.
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | Budavári Schönherz Stúdió |  | <https://github.com/BSStudio/helm-charts> |
 
@@ -23,7 +23,7 @@ Kubernetes: `>=1.23.0-0`
 
 | Repository | Name | Version |
 |------------|------|---------|
-| oci://registry-1.docker.io/cloudpirates | postgres | 0.23.0 |
+| oci://registry-1.docker.io/cloudpirates | postgres | 0.24.3 |
 
 ## Upgrading
 

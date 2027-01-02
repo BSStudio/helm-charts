@@ -33,7 +33,7 @@ repos:
         name: Detect secrets
         exclude: ^charts/
   - repo: https://github.com/adhtruong/mirrors-typos
-    rev: v1.52.2
+    rev: v1.53.0
     hooks:
       - id: typos
         name: Run spell checker
@@ -67,7 +67,7 @@ repos:
         types: [file]
         pass_filenames: false
   - repo: https://github.com/norwoodj/helm-docs
-    rev: v1.14.2
+    rev: v1.16.1
     hooks:
       - id: helm-docs-built
         name: Generate README for charts
